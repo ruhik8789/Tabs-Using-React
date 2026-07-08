@@ -1,0 +1,38 @@
+import { useState } from "react";
+import '../App.css'
+
+const tabs: { title: string; content: string }[] = [
+    {
+        title: 'HTML',
+        content: 'The HyperText Markup Language or HTML is the standard markup language for documents designed to be displayed in a web browser.'
+    },
+    {
+        title: 'CSS',
+        content: 'Cascading Style Sheets is a style sheet language used for describing the presentation of a document written in a markup language such as HTML or XML.'
+    },
+    {
+        title: 'JavaScript',
+        content: 'JavaScript, often abbreviated as JS, is a programming language that is one of the core technologies of the World Wide Web, alongside HTML and CSS.'
+    }
+]
+
+const Tabs = () => {
+
+    let [activeTabIndex, setActiveTabIndex] = useState(0);
+  return (
+    <>
+      <div className="container">
+        <div className="tabs">
+            {tabs.map((tab, index) => (
+                <button key={tab.title} onClick={() => setActiveTabIndex(index)} className={`tab ${activeTabIndex === index ? "active" : null}`}>{tab.title}</button>
+            ))}
+        </div>
+        <div className="content">
+            {tabs[activeTabIndex].content}
+        </div>
+      </div>
+    </>
+  )
+}
+
+export default Tabs
