@@ -1,75 +1,125 @@
-# React + TypeScript + Vite
+# React Tabs Component
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A reusable **Tabs Component** built using **React** that displays one content panel at a time based on the selected tab. This project demonstrates dynamic rendering, state management, conditional styling, and component reusability—common concepts tested in frontend machine coding interviews.
 
-Currently, two official plugins are available:
+## 🚀 Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- ✅ Switch between tabs on click
+- ✅ Only one tab remains active at a time
+- ✅ Display content corresponding to the active tab
+- ✅ Visual indication for the active tab
+- ✅ Dynamic rendering using an array of tab objects
+- ✅ Reusable and scalable implementation
+- ✅ Clean and responsive UI
 
-## React Compiler
+## 🛠️ Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React
+- JavaScript (ES6+)
+- CSS3
 
-## Expanding the ESLint configuration
+## 📖 How It Works
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### Tab Data
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
+The component stores all tabs inside an array of objects.
+
+```javascript
+const tabs = [
   {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
+    title: "HTML",
+    content: "HTML Content",
   },
-])
-
+  {
+    title: "CSS",
+    content: "CSS Content",
+  },
+  {
+    title: "JavaScript",
+    content: "JavaScript Content",
+  },
+];
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### State Management
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+The component maintains a single state to keep track of the currently active tab.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```javascript
+const [activeTab, setActiveTab] = useState(0);
 ```
+
+### Rendering
+
+- Tab buttons are rendered dynamically using `map()`.
+- Clicking a tab updates the active state.
+- The active tab receives a different style.
+- Only the corresponding content panel is displayed.
+
+## 🧠 Concepts Practiced
+
+- React Functional Components
+- useState Hook
+- Conditional Rendering
+- Dynamic Rendering using map()
+- Event Handling
+- State Management
+- Conditional Styling
+- Component Reusability
+- Clean UI Design
+
+## 📸 Preview
+
+> Add a screenshot or GIF of the component here.
+
+## 💻 Installation
+
+Clone the repository
+
+```bash
+git clone https://github.com/your-username/react-tabs.git
+```
+
+Navigate to the project directory
+
+```bash
+cd react-tabs
+```
+
+Install dependencies
+
+```bash
+npm install
+```
+
+Run the development server
+
+```bash
+npm run dev
+```
+
+## 🎯 Learning Outcomes
+
+Through this project, I learned:
+
+- Managing UI state using React.
+- Rendering components dynamically from data.
+- Building reusable UI components.
+- Applying conditional CSS classes.
+- Updating UI based on state changes.
+- Writing clean, scalable, and maintainable React code.
+
+## 🚀 Future Improvements
+
+- Keyboard navigation using Arrow Keys
+- Home and End key support
+- Accessibility (ARIA roles and attributes)
+- Lazy loading of tab content
+- Smooth transition animations
+- Vertical tabs layout
+- Closable and dynamic tabs
+- Support for icons and badges
+
+## 📄 License
+
+This project is licensed under the MIT License.
